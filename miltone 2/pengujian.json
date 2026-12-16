@@ -1,0 +1,10 @@
+{
+    "user_id": 1,
+    "course_id": 1,
+    "judul_tugas": "Membuat Website",
+    "deskripsi": "Membuat tugas CRUD PHP",
+    "tanggal_mulai": "2026-12-02",
+    "deadline": "2026-12-10",
+    "prioritas": "tinggi",
+    "status": "belum_dikerjakan"
+}
