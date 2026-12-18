@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Manajemen Tugas Mahasiswa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-icon">✓</div><div><strong>TaskFlow</strong><small>STUDENT WORKSPACE</small></div></div>
+    <p class="nav-caption">MENU UTAMA</p>
+    <nav>
+      <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-item" data-page="tasks"><span>▤</span> Daftar Tugas <em id="navTotal">0</em></button>
+    </nav>
+    <div class="side-note"><div class="note-icon">✦</div><b>Belajar lebih teratur!</b><p>Catat tugasmu dan selesaikan satu per satu.</p><div class="mini-track"><i id="miniProgress"></i></div><small id="miniText">0 tugas selesai</small></div>
+    <div class="profile"><div class="avatar">M</div><div><b>Mahasiswa Demo</b><small>Akun demo</small></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu">☰</button>
+      <div class="crumb">Workspace <span>/</span> <b id="crumbTitle">Dashboard</b></div>
+      <div class="top-right"><div class="api-indicator"><i></i><span id="apiStatus">Menghubungkan API...</span></div><div class="avatar small">M</div></div>
+    </header>
+
+    <section class="content">
+      <section id="dashboardPage">
+        <div class="welcome">
+          <div><div class="eyebrow">TASK MANAGEMENT MAHASISWA</div><h1>Halo, Mahasiswa! <span>✦</span></h1><p>Kelola tugas kuliahmu dan jangan lewatkan deadline.</p></div>
+          <button class="btn-primary" id="addTaskTop">＋ Tambah Tugas</button>
+        </div>
+        <div class="stats">
+          <article class="stat"><div class="stat-icon purple">▤</div><span>Total Tugas</span><strong id="totalStat">0</strong><small>Semua tugas terdaftar</small></article>
+          <article class="stat"><div class="stat-icon blue">◷</div><span>Sedang Dikerjakan</span><strong id="doingStat">0</strong><small>Terus lanjutkan progresmu</small></article>
+          <article class="stat"><div class="stat-icon green">✓</div><span>Tugas Selesai</span><strong id="doneStat">0</strong><small>Kerja bagus!</small></article>
+          <article class="stat"><div class="stat-icon orange">!</div><span>Belum Dikerjakan</span><strong id="todoStat">0</strong><small>Mulai kerjakan dari sekarang</small></article>
+        </div>
+        <div class="columns">
+          <article class="panel">
+            <div class="panel-head"><div><h2>Tugas Terbaru</h2><p>Daftar tugas yang tersimpan di database</p></div><button class="link-btn" data-goto="tasks">Lihat semua →</button></div>
+            <div id="recentTasks" class="task-list"><div class="loading">Memuat data tugas...</div></div>
+          </article>
+          <article class="panel progress-panel">
+            <div class="panel-head"><div><h2>Produktivitas</h2><p>Ringkasan status tugas</p></div></div>
+            <div class="donut-wrap"><div class="donut" id="donut"><div><strong id="percentDone">0%</strong><small>Selesai</small></div></div></div>
+            <div class="legend"><div><i class="l-green"></i>Selesai <b id="legendDone">0</b></div><div><i class="l-blue"></i>Sedang dikerjakan <b id="legendDoing">0</b></div><div><i class="l-gray"></i>Belum dikerjakan <b id="legendTodo">0</b></div></div>
+          </article>
+        </div>
+        <article class="panel tip"><div class="tip-symbol">✦</div><div><b>Tips produktif</b><p>Kerjakan tugas dengan prioritas tinggi terlebih dahulu dan perhatikan tanggal deadline.</p></div></article>
+      </section>
+
+      <section id="tasksPage" hidden>
+        <div class="page-heading"><div><div class="eyebrow">KELOLA PEKERJAANMU</div><h1>Daftar Tugas</h1><p>Tambah, ubah, dan pantau status tugas perkuliahanmu.</p></div><button class="btn-primary" id="addTaskList">＋ Tambah Tugas</button></div>
+        <article class="panel">
+          <div class="list-toolbar"><div><h2>Semua Tugas <span class="count-pill" id="listCount">0</span></h2><p>Data diambil dari endpoint read.php.</p></div><div class="filters"><input id="searchInput" type="search" placeholder="Cari judul tugas..."><select id="statusFilter"><option value="">Semua status</option><option value="belum_dikerjakan">Belum dikerjakan</option><option value="sedang_dikerjakan">Sedang dikerjakan</option><option value="selesai">Selesai</option></select></div></div>
+          <div id="allTasks" class="task-list"><div class="loading">Memuat data tugas...</div></div>
+        </article>
+      </section>
+      <footer>© 2026 TaskFlow Mahasiswa <span>Frontend terhubung ke PHP Native & MySQL</span></footer>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <form class="modal" id="taskForm">
+      <div class="modal-head"><div><h2 id="modalTitle">Tambah Tugas Baru</h2><p>Isi detail tugas sesuai informasi perkuliahan.</p></div><button type="button" class="close-btn" id="closeModal">×</button></div>
+      <label>Judul Tugas<input id="judul" required maxlength="200" placeholder="Contoh: Membuat laporan praktikum"></label>
+      <label>Deskripsi<textarea id="deskripsi" rows="3" placeholder="Keterangan tambahan tugas (opsional)"></textarea></label>
+      <div class="form-grid">
+        <label>ID Mata Kuliah<input id="courseId" type="number" min="1" value="1" required><small>Gunakan ID dari tabel courses. Data contoh pada database memakai ID 1.</small></label>
+        <label>Tanggal Mulai<input id="tanggalMulai" type="date" required></label>
+        <label>Deadline<input id="deadline" type="date" required></label>
+        <label>Prioritas<select id="prioritas"><option value="rendah">Rendah</option><option value="sedang" selected>Sedang</option><option value="tinggi">Tinggi</option></select></label>
+        <label>Status<select id="status"><option value="belum_dikerjakan">Belum dikerjakan</option><option value="sedang_dikerjakan">Sedang dikerjakan</option><option value="selesai">Selesai</option></select></label>
+      </div>
+      <div class="modal-actions"><button type="button" class="btn-light" id="cancelModal">Batal</button><button type="submit" class="btn-primary" id="saveButton">Simpan Tugas</button></div>
+      <p class="form-message" id="formMessage"></p>
+    </form>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
