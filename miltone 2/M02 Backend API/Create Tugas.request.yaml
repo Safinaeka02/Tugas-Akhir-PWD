@@ -1,0 +1,28 @@
+$kind: http-request
+description: ""
+url: http://localhost/backend/create.php
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"course_id\": 1,\r
+
+    \  \"judul_tugas\": \"Membuat API Backend\",\r
+
+    \  \"deskripsi\": \"Pengujian fitur create menggunakan Postman\",\r
+
+    \  \"tanggal_mulai\": \"2026-12-17\",\r
+
+    \  \"deadline\": \"2026-12-25\",\r
+
+    \  \"prioritas\": \"tinggi\",\r
+
+    \  \"status\": \"belum_dikerjakan\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0sl9}}"
+order: 15000

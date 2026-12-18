@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: http://localhost/backend/delete.php
+method: DELETE
+body:
+  type: json
+  content: "{\r\n  \"id\": 999999\r\n}"
+order: 6000

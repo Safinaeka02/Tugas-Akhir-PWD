@@ -1,0 +1,16 @@
+$kind: http-request
+description: ""
+url: http://localhost/backend/create.php
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"prioritas\": \"sangat_tinggi\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0ge8}}"
+order: 8000

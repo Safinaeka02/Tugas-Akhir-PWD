@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: http://localhost/backend/login.php
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"email\": \"demo@gmail.com\",\r
+
+    \  \"password\": \"password\"\r
+
+    }"
+order: 1000

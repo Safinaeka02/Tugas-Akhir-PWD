@@ -1,0 +1,13 @@
+$kind: http-request
+name: Data Tidak Ditemukan
+description: ""
+url: http://localhost/backend/delete.php
+method: DELETE
+body:
+  type: json
+  content: "{\r\n  \"id\": 999999\r\n}"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0iax}}"
+order: 7000

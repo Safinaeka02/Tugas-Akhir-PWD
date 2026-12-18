@@ -1,0 +1,16 @@
+$kind: http-request
+description: ""
+url: http://localhost/backend/create.php
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"judul_tugas\": \"Tugas Pengujian\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0vy3}}"
+order: 9000

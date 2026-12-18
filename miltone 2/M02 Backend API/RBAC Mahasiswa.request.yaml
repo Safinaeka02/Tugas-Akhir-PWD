@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: http://localhost/backend/delete.php
+method: DELETE
+body:
+  type: json
+  content: "{\r\n  \"id\": 2\r\n}"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_065q}}"
+order: 10000

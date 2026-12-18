@@ -1,0 +1,26 @@
+$kind: http-request
+description: ""
+url: http://localhost/backend/update.php
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"id\": 3,\r
+
+    \  \"judul_tugas\": \"Membuat API Backend - Revisi\",\r
+
+    \  \"deskripsi\": \"Tugas diperbarui melalui Postman\",\r
+
+    \  \"deadline\": \"2026-12-28\",\r
+
+    \  \"prioritas\": \"sedang\",\r
+
+    \  \"status\": \"sedang_dikerjakan\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_1ec8}}"
+order: 13000

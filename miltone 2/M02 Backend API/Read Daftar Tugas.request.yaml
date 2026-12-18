@@ -1,0 +1,9 @@
+$kind: http-request
+description: ""
+url: http://localhost/backend/read.php
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0sgw}}"
+order: 14000

@@ -1,0 +1,13 @@
+$kind: http-request
+name: Akses Tanpa JWT
+description: ""
+url: http://localhost/backend/delete.php
+method: DELETE
+body:
+  type: json
+  content: "{\r\n  \"id\": 1\r\n}"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0wat}}"
+order: 12000
